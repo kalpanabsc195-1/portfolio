@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalpana M – Tech Ops Associate | SQL · Advanced Excel · Data Analysis</title>
+<meta name="description" content="Portfolio of Kalpana M, a Tech Ops Associate in Coimbatore with 5.5 years of experience in business operations, data analysis and process improvement.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F7F2; --card:#FFFFFF; --ink:#14231F; --muted:#51625C; --line:#D3DDD5;
+  --green:#1B7A4B; --green-ink:#0F4C2E; --hl:#FFE98A; --code-bg:#14231F; --code-ink:#DDEBE2; --code-key:#7FE0A8; --code-str:#FFD479;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1714; --card:#15221E; --ink:#EAF2ED; --muted:#9DB0A7; --line:#27383225; --line:#2A3C35;
+    --green:#4FD08A; --green-ink:#A6F0C6; --hl:#5A4E12; --code-bg:#0A100E;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1714; --card:#15221E; --ink:#EAF2ED; --muted:#9DB0A7; --line:#2A3C35;
+  --green:#4FD08A; --green-ink:#A6F0C6; --hl:#5A4E12; --code-bg:#0A100E;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin-bottom:28px}
+section{padding:84px 0;border-top:1px solid var(--line)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font:800 1.15rem var(--display);text-decoration:none;letter-spacing:-.02em}
+.nav ul{display:flex;gap:22px;list-style:none;padding:0;font-size:.95rem;font-weight:600}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--green)}
+.tbtn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:38px;height:38px;font-size:1rem;cursor:pointer}
+@media(max-width:700px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding:72px 0 88px;border-top:0}
+.hero h1{font-size:clamp(3.2rem,11vw,7.5rem);font-weight:800;letter-spacing:-.04em;line-height:.95}
+.hero .role{font:500 clamp(1.15rem,2.6vw,1.5rem) var(--display);color:var(--green);margin:18px 0 8px}
+.hero p.lede{max-width:56ch;color:var(--muted);font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--green);transition:transform .15s}
+.btn.pri{background:var(--green);color:var(--paper)}
+.btn.sec{color:var(--green)}
+.btn:hover{transform:translateY(-2px)}
+
+/* query console — the signature element */
+.console{margin-top:52px;background:var(--code-bg);color:var(--code-ink);border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
+.console .bar{display:flex;gap:7px;padding:11px 16px;border-bottom:1px solid #ffffff18;font:400 .8rem var(--mono);color:#9DB0A7;align-items:center}
+.console .bar i{width:10px;height:10px;border-radius:50%;background:#ffffff30;display:block}
+.console .bar span{margin-left:8px}
+pre.sql{font:400 .95rem/1.7 var(--mono);padding:18px 20px;white-space:pre-wrap;min-height:7.4em}
+.k{color:var(--code-key)} .s{color:var(--code-str)}
+.caret{display:inline-block;width:.55em;height:1.05em;background:var(--code-key);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.result{border-top:1px solid #ffffff18;overflow-x:auto;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.result.on{opacity:1;transform:none}
+.result table{border-collapse:collapse;width:100%;font:400 .9rem var(--mono);min-width:640px}
+.result th,.result td{padding:11px 16px;text-align:left;border-right:1px solid #ffffff14;white-space:nowrap}
+.result th{background:#ffffff0d;color:#9DB0A7;font-weight:500}
+.result td{color:#fff}
+.result td.n{color:var(--code-str)}
+.result .foot{padding:9px 16px;font:400 .78rem var(--mono);color:#9DB0A7;border-top:1px solid #ffffff14}
+
+/* about + stats */
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start}
+.about p{font-size:1.1rem;max-width:62ch}
+.about p+p{margin-top:16px}
+.stats{display:grid;gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:6px 14px 14px 6px;padding:18px 22px}
+.stat b{display:block;font:800 2.5rem/1 var(--display);letter-spacing:-.03em;color:var(--green)}
+.stat span{color:var(--muted);font-size:.98rem}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+
+/* skills — spreadsheet-cell cards */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.skill{padding:28px;border-right:1px solid var(--line)}
+.skill:last-child{border-right:0}
+.skill h3{font-size:1.5rem;font-weight:700;margin-bottom:6px}
+.skill h3 mark{background:var(--hl);color:inherit;padding:0 .2em;border-radius:3px}
+.skill p{color:var(--muted);font-size:1rem;margin-bottom:14px}
+.skill ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skill li{border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:.88rem;font-weight:600}
+@media(max-width:700px){.skill{border-right:0;border-bottom:1px solid var(--line)}.skill:last-child{border-bottom:0}}
+
+/* timeline */
+.tl{position:relative;padding-left:34px;display:grid;gap:44px}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-34px;top:9px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--green)}
+.job .when{font:500 .85rem var(--mono);color:var(--muted)}
+.job h3{font-size:1.65rem;font-weight:700;margin:4px 0 2px}
+.job .org{color:var(--green);font-weight:600;margin-bottom:14px}
+.job ul{padding-left:1.2em;display:grid;gap:8px;max-width:75ch}
+.job li::marker{color:var(--green)}
+.win{margin-top:20px;background:var(--hl);color:#241d00;border-radius:12px;padding:16px 20px;max-width:75ch}
+:root[data-theme="dark"] .win{color:#FFE98A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .win{color:#FFE98A}}
+.win strong{font-family:var(--display)}
+
+/* education / languages / contact */
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.box h3{font-size:1.3rem;font-weight:700;margin-bottom:6px}
+.box p{color:var(--muted)}
+.box .pill{display:inline-block;margin:10px 8px 0 0;padding:4px 14px;border-radius:999px;background:var(--hl);font-weight:600;color:#241d00}
+:root[data-theme="dark"] .box .pill{color:#FFE98A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .box .pill{color:#FFE98A}}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.contact{text-align:left}
+.contact h2{font-size:clamp(2.4rem,7vw,4.6rem)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+footer{padding:30px 0 44px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Kalpana M</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="tbtn" id="theme" aria-label="Switch colour theme" title="Switch colour theme">◐</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Kalpana M</h1>
+    <p class="role">Tech Ops Associate · Data Analysis · SQL · Advanced Excel</p>
+    <p class="lede">I turn operational data into clear answers and better processes. Based in Coimbatore, with 5.5 years across business operations, analysis and process improvement.</p>
+    <div class="cta">
+      <a class="btn pri" href="mailto:kalpana.m.1111995@gmail.com">Email me</a>
+      <a class="btn sec" href="#experience">See my experience</a>
+    </div>
+
+    <div class="console" aria-label="A SQL query that returns Kalpana's profile">
+      <div class="bar"><i></i><i></i><i></i><span>profile.sql</span></div>
+      <pre class="sql" id="sql" aria-hidden="true"></pre>
+      <div class="result" id="result">
+        <table>
+          <thead><tr><th>name</th><th>role</th><th>employer</th><th>experience_yrs</th><th>city</th></tr></thead>
+          <tbody><tr><td>Kalpana M</td><td>Tech Ops Associate</td><td>Amazon Development Center</td><td class="n">5.5</td><td>Coimbatore</td></tr></tbody>
+        </table>
+        <div class="foot">1 row returned · SQL, Advanced Excel, Data Analysis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>I'm a results-driven Tech Ops Associate with 5.5 years of overall experience in business operations, data analysis and process improvement.</p>
+      <p>At Amazon Development Center, I analyze data, write SQL queries to extract and validate information, and deliver data through advanced Excel. I use what the data shows to improve how the business performs.</p>
+      <p>I have a track record of driving operational efficiency through cross-functional collaboration and process automation.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>5.5 yrs</b><span>Overall experience in operations and data</span></div>
+      <div class="stat"><b>4+ yrs</b><span>Tech Ops at Amazon Development Center</span></div>
+      <div class="stat"><b>~50%</b><span>Of a manual business process automated with technical teams</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">
+        <h3><mark>SQL</mark></h3>
+        <p>Writing queries to pull, check and analyze data.</p>
+        <ul><li>Querying</li><li>Data extraction</li><li>Validation</li></ul>
+      </div>
+      <div class="skill">
+        <h3><mark>Advanced Excel</mark></h3>
+        <p>Getting accurate data to stakeholders on time.</p>
+        <ul><li>Pivot tables</li><li>Lookups</li><li>Formulas</li><li>Reporting</li><li>Visualizations</li></ul>
+      </div>
+      <div class="skill">
+        <h3><mark>Data Analysis</mark></h3>
+        <p>Spotting trends, issues and opportunities, then recommending what to change.</p>
+        <ul><li>Reporting</li><li>Documentation</li><li>Process improvement</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="tl">
+      <article class="job">
+        <div class="when">4+ years · Current role</div>
+        <h3>Tech Ops Associate</h3>
+        <div class="org">Amazon Development Center</div>
+        <ul>
+          <li>Analyze data to identify trends, issues and opportunities that improve business operations and outcomes.</li>
+          <li>Write and run SQL queries for data extraction, validation and analysis.</li>
+          <li>Deliver accurate, timely data to business stakeholders using advanced Excel: pivot tables, lookups, formulas and reporting.</li>
+          <li>Build Excel reports and visualizations that share insights clearly.</li>
+          <li>Recommend and drive improvements to business processes based on the findings.</li>
+          <li>Work with technical and business teams to put process improvements and solutions in place.</li>
+          <li>Present insights, recommendations and project updates to stakeholders and leadership.</li>
+        </ul>
+        <div class="win"><strong>Key achievement:</strong> Worked with technical teams to automate about 50% of a manual business process, cutting operational costs, improving productivity and making the process easier to scale.</div>
+      </article>
+      <article class="job">
+        <div class="when">1.5 years</div>
+        <h3>Transaction Process Associate</h3>
+        <div class="org">Accenture BPO</div>
+        <ul>
+          <li>Processed and verified insurance-related documents with a high degree of accuracy.</li>
+          <li>Entered and maintained insurance data in organizational databases.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education and languages</h2>
+    <div class="two">
+      <div class="box">
+        <h3>Bachelor of Science (B.Sc.), Computer Science</h3>
+        <p>Pioneer College of Arts and Science</p>
+        <span class="pill">Graduated 2019</span>
+      </div>
+      <div class="box">
+        <h3>Languages</h3>
+        <p>I work in both.</p>
+        <span class="pill">English</span><span class="pill">Tamil</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's talk about your data</h2>
+    <p style="color:var(--muted);max-width:52ch;margin-bottom:22px">Open to conversations about data analysis, operations and process improvement roles.</p>
+    <div class="links">
+      <a class="btn pri" href="mailto:kalpana.m.1111995@gmail.com">kalpana.m.1111995@gmail.com</a>
+      <a class="btn sec" href="tel:+919952268039">+91 99522 68039</a>
+    </div>
+    <p style="margin-top:18px;color:var(--muted)">Coimbatore, Tamil Nadu, India</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Kalpana M</div>
+</footer>
+
+<script>
+(function(){
+  // theme toggle
+  var root=document.documentElement,btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // one orchestrated moment: the query types itself, then returns the profile row
+  var q=[
+    ['SELECT',' name, role, employer, experience_yrs, city'],
+    ['FROM',' people'],
+    ['WHERE',' skills ','IN',' (',"'SQL', 'Advanced Excel', 'Data Analysis'",');']
+  ];
+  var el=document.getElementById('sql'),res=document.getElementById('result');
+  var plain=['SELECT name, role, employer, experience_yrs, city\n','FROM people\n',"WHERE skills IN ('SQL', 'Advanced Excel', 'Data Analysis');"];
+  var full=plain.join('');
+  function paint(n){
+    var out='',used=0;
+    for(var i=0;i<plain.length;i++){
+      var line=plain[i],take=Math.max(0,Math.min(line.length,n-used));
+      used+=line.length;
+      var seg=line.slice(0,take).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      seg=seg.replace(/^(SELECT|FROM|WHERE)/,'<span class="k">$1</span>').replace(/\b(IN)\b/,'<span class="k">$1</span>').replace(/('[^']*'?)/g,'<span class="s">$1</span>');
+      out+=seg;
+    }
+    el.innerHTML=out+'<span class="caret"></span>';
+  }
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){paint(full.length);el.querySelector('.caret').remove();res.classList.add('on');return;}
+  var i=0;
+  (function tick(){
+    paint(i);
+    if(i<full.length){i++;setTimeout(tick,22);}
+    else setTimeout(function(){res.classList.add('on');},350);
+  })();
+})();
+</script>
+</body>
+</html>
